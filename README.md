@@ -33,6 +33,15 @@ curl -Method POST "http://localhost:8000/api/v1/payments" `
   -Body '{"amount":"10","currency":"RUB","description":"test payment","metadata":{"order_id":"123"},"webhook_url":"http://example.com/webhook"}'
 ```
 
+Пример на bash:
+```bash
+curl -X POST "http://localhost:8000/api/v1/payments" \
+  -H "X-API-Key: change_me" \
+  -H "Idempotency-Key: 12345" \
+  -H "Content-Type: application/json" \
+  -d '{"amount":"10","currency":"RUB","description":"test payment","metadata":{"order_id":"123"},"webhook_url":"http://example.com/webhook"}'
+```
+
 ### Получение платежа
 `GET /api/v1/payments/{payment_id}`
 
